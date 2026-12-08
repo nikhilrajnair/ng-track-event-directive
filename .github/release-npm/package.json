@@ -1,0 +1,6 @@
+{
+  "name": "npm",
+  "version": "0.0.0-system-cli",
+  "private": true,
+  "description": "Resolves the release plugin's npm dependency locally so its npm commands use the CLI on PATH. This workspace has no executable."
+}
