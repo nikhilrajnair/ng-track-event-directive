@@ -1,10 +1,8 @@
-# API Reference
-
-The package exposes the following public API.
+# API reference
 
 ## `TrackEventDirective`
 
-A standalone directive with selector `[trackEvent]`. Its required input accepts a `TrackConfig` object.
+Standalone directive with a required `trackEvent` input of type `TrackConfig`.
 
 ```html
 <button [trackEvent]="trackConfig('save:clicked', { id: 42 })">Save</button>
@@ -22,13 +20,6 @@ function trackConfig<E extends string, D = unknown>(
 ): TrackConfig<E, D>;
 ```
 
-```ts
-trackConfig('hero:viewed');
-trackConfig('add-to-cart:clicked', { productId: 42 });
-trackConfig('promo:viewed', { campaign: 'summer' }, false);
-trackConfig('dialog:opened', undefined, { trigger: 'dialog-opened', once: true });
-```
-
 ## `provideTrackingAdapter`
 
 Registers a `TrackingAdapter` with Angular dependency injection.
@@ -39,7 +30,7 @@ function provideTrackingAdapter(adapter: TrackingAdapter): Provider;
 
 ## `TRACKING_ADAPTER`
 
-The `InjectionToken<TrackingAdapter>` used by `provideTrackingAdapter`. Most applications should use the provider function instead of registering the token directly.
+The `InjectionToken<TrackingAdapter>` used by `provideTrackingAdapter`.
 
 ## `parseTriggerFromEvent`
 
@@ -77,8 +68,7 @@ interface TrackOptions {
 }
 ```
 
-Pass this object as the third `trackConfig` argument. Passing a boolean remains supported for
-backward compatibility and sets `once` directly.
+Pass this object as the third `trackConfig` argument. A boolean in the same position sets `once` directly.
 
 ## `TrackTrigger`
 
@@ -86,12 +76,9 @@ backward compatibility and sets `once` directly.
 type TrackTrigger = 'click' | 'view' | 'hover' | 'unknown' | (string & {});
 ```
 
-The named values provide autocomplete for built-in behavior. Other strings are treated as DOM
-event names.
+Use `view` for viewport tracking or `hover` for `mouseenter`. The directive skips `unknown` and uses other nonempty strings as DOM event names. See [Events and triggers](/guide/events-and-triggers).
 
 ## `TrackingAdapter`
-
-The contract implemented by analytics adapters.
 
 ```ts
 interface TrackingAdapter {
@@ -99,4 +86,4 @@ interface TrackingAdapter {
 }
 ```
 
-See [Adapter Setup](/guide/adapter-setup) for provider examples.
+See [Analytics adapters](/guide/adapter-setup) for provider examples.

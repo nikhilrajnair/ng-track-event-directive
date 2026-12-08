@@ -1,21 +1,21 @@
 # Demo
 
-Use the demo to verify trigger behavior, inspect emitted payloads, or test local library changes before integrating the directive into an application.
+Use the demo’s event log to see which events fire and what data they send.
 
 ## Open in StackBlitz
 
-[Launch the interactive demo](https://stackblitz.com/edit/stackblitz-starters-hsdpibzj?file=package.json) when you want to try the package without cloning the repository.
+[Launch the interactive demo](https://stackblitz.com/edit/stackblitz-starters-hsdpibzj?file=package.json).
 
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run demo:start
 ```
 
-Open `http://localhost:4200`. Use the event log to check click, hover, and view events as they fire.
+Open `http://localhost:4200`. The demo imports the library source, so you can test changes as you go.
 
-If the production demo build crashes locally on macOS ARM64 or Node 24 because of Angular local cache or LMDB native cache issues, use `npm run demo:build:safe`. It uses `CI=1` for the demo build and does not indicate a directive runtime issue.
+For a production demo build, run `npm run demo:build:safe`. It sets `CI=1` to avoid local Angular cache failures.
 
 ## Browse the source
 
@@ -24,5 +24,3 @@ If the production demo build crashes locally on macOS ARM64 or Node 24 because o
 - [Directive import](https://github.com/nikhilrajnair/ng-track-event-directive/blob/main/projects/demo-app/src/app/app.ts)
 - [Tracked elements](https://github.com/nikhilrajnair/ng-track-event-directive/blob/main/projects/demo-app/src/app/app.html)
 - [Demo adapter](https://github.com/nikhilrajnair/ng-track-event-directive/blob/main/projects/demo-app/src/app/demo-tracking-adapter.ts)
-
-The local demo imports the workspace library directly, so it is the best option when developing or reviewing library changes.

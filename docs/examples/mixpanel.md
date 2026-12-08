@@ -1,19 +1,19 @@
-# Mixpanel Example
+# Send events to Mixpanel
 
-Install Mixpanel:
+Install the Mixpanel browser SDK.
 
 ```bash
 npm install mixpanel-browser
 ```
 
-Configure the adapter:
+Initialize Mixpanel with your project token and register the adapter in `app.config.ts`.
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
 import mixpanel from 'mixpanel-browser';
 import { provideTrackingAdapter, type TrackingAdapter } from 'ng-track-event-directive';
 
-mixpanel.init('YOUR_MIXPANEL_PROJECT_TOKEN', {
+mixpanel.init('your_mixpanel_project_token', {
   track_pageview: true,
   persistence: 'localStorage',
 });
@@ -29,4 +29,4 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-Verify in Mixpanel Live View after triggering events in your app.
+Trigger a tracked event in your app and check Mixpanel Live View.

@@ -1,6 +1,6 @@
-# Getting Started
+# Getting started
 
-Add declarative analytics tracking to a standalone Angular component in three steps.
+Add `[trackEvent]` to a button and check the event in your browser console.
 
 ## 1. Install
 
@@ -8,11 +8,17 @@ Add declarative analytics tracking to a standalone Angular component in three st
 npm install ng-track-event-directive
 ```
 
-The package requires `@angular/core` and `@angular/common` v22.
+Releases from `1.4.0` require Angular 22 (`@angular/core` and `@angular/common`). For Angular 21.2, pin `1.3.3` so npm stays on a compatible version.
+
+```bash
+npm install ng-track-event-directive@1.3.3
+```
+
+The examples below use the Angular 22 release. The `trigger` option requires `1.5.0` or later.
 
 ## 2. Register an adapter
 
-Create an adapter that sends events to your analytics provider, then register it at application startup.
+Register a console adapter in `app.config.ts` to check which events the directive sends.
 
 ```ts
 // app.config.ts
@@ -29,8 +35,6 @@ export const appConfig: ApplicationConfig = {
   providers: [provideTrackingAdapter(trackingAdapter)],
 };
 ```
-
-The console adapter is enough to verify the setup. Replace it with your provider adapter when you are ready.
 
 ## 3. Use the directive
 
@@ -55,9 +59,4 @@ export class App {
 
 Clicking the button calls `trackingAdapter.track('signup:clicked', { source: 'hero' })`.
 
-## Next steps
-
-- Connect an analytics provider in [Adapter Setup](/guide/adapter-setup).
-- Learn the suffix and `once` rules in [Events and Triggers](/guide/events-and-triggers).
-- Browse every public export in the [API Reference](/api/).
-- Try the package interactively in the [Demo](/demo).
+To send events to your analytics provider, replace the console adapter. See [Analytics adapters](/guide/adapter-setup).
